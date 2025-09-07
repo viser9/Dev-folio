@@ -1,35 +1,38 @@
 @import "tailwindcss";
 
+@theme inline {
+  --color-background: #ffffff;
+  --color-foreground: #111111;
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+/* Light mode (default) */
 :root {
   --background: #ffffff;
   --foreground: #111111;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #e5e5e5;
-  }
-}
-
-/* Also support toggling by adding the `dark` class to <html> */
+/* Dark mode when .dark class is applied */
 html.dark {
   --background: #0a0a0a;
   --foreground: #e5e5e5;
 }
 
+/* System preference fallback */
+@media (prefers-color-scheme: dark) {
+  :root:not(.light) {
+    --background: #0a0a0a;
+    --foreground: #e5e5e5;
+  }
+}
+
 body {
-  background: var(--background);
-  color: var(--foreground);
+  background: var(--background) !important;
+  color: var(--foreground) !important;
   font-family: var(--font-geist-sans), ui-sans-serif, system-ui, -apple-system,
     Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+  transition: background-color 0.3s ease, color 0.3s ease;
 }
 
 /* Subtle default spacing for typography */
@@ -49,4 +52,27 @@ h6 {
 
 html.dark ::selection {
   background: rgba(255, 255, 255, 0.18);
+}
+
+/* Ensure all elements inherit the theme colors */
+* {
+  transition: background-color 0.3s ease, color 0.3s ease,
+    border-color 0.3s ease;
+}
+
+/* Force theme colors on main elements */
+header,
+main,
+footer {
+  background: var(--background);
+  color: var(--foreground);
+}
+
+/* Ensure borders also change with theme */
+.border-black\/10 {
+  border-color: rgba(0, 0, 0, 0.1);
+}
+
+html.dark .border-black\/10 {
+  border-color: rgba(255, 255, 255, 0.1);
 }
