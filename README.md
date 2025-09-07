@@ -1,4 +1,4 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+This is a Next.js portfolio scaffold inspired by the structure of [home.sandeepswain.dev](https://home.sandeepswain.dev/), recreated for demonstration.
 
 ## Getting Started
 
@@ -14,7 +14,19 @@ pnpm dev
 bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000) with your browser.
+
+Project details:
+
+- Tech: Next.js (App Router), TypeScript, Tailwind CSS
+- Routes: `/`, `/about`, `/projects`
+- Features: Header, footer, responsive layout, dark mode toggle
+
+Customize:
+
+- Edit `src/app/page.tsx`, `src/app/about/page.tsx`, `src/app/projects/page.tsx`
+- Update metadata and header in `src/app/layout.tsx`
+- Adjust global styles in `src/app/globals.css`
 
 You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
 
